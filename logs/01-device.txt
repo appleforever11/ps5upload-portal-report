@@ -36,8 +36,9 @@ Physical density: 280
 
 ## Input devices (built-in controller and touchscreen, as Android sees them)
 ```
-Input devices present at 17:25 (the gamepad was absent until woken):
   SX937x Cap Touch
+  Sony Interactive Entertainment Wireless Controller
+  Sony Interactive Entertainment Wireless Controller Motion Sensors
   bengal-qrd-snd-card Button Jack
   bengal-qrd-snd-card Headset Jack
   check-batt_id
@@ -47,14 +48,15 @@ Input devices present at 17:25 (the gamepad was absent until woken):
   is-chg-error
   qpnp_pon
 
-Gamepad as listed at 16:25 the same day (getevent -lp, lines cut at 70 characters):
-  name: "Sony Interactive Entertainment Wireless Controller"
-  events: KEY (0001): KEY_MUTE BTN_GAMEPAD BTN_EAST BTN_WEST BTN_TL BTN_TR BTN_TR2 BTN_SELECT BTN_START BTN_THUMBL BTN_THUMBR
-          ABS (0003): ABS_X (0..255) ABS_Y (0..255) ABS_Z (0..255) ABS_RX (0..255) ABS_RY (0..255) ABS_RZ (0..255)
-                       ABS_HAT0X (-1..1) ABS_HAT0Y (-1..1)   [D-pad]
-
-Android lists it under Sources: KEYBOARD; the touchscreen is "fts_ts" with Sources: KEYBOARD, TOUCHSCREEN.
+buttons, axes and keys the gamepad reports:
+ABS_HAT0X ABS_HAT0Y ABS_RX ABS_RY ABS_RZ ABS_X ABS_Y ABS_Z BTN_EAST BTN_GAMEPAD BTN_MODE BTN_NORTH BTN_SELECT 
+BTN_START BTN_THUMBL BTN_THUMBR BTN_TL BTN_TL2 BTN_TR BTN_TR2 BTN_WEST KEY_MUTE
+axis ranges:
+ ABS_Y  value 0, min 0, max 255; ABS_Z  value 0, min 0, max 255  ABS_RX  value 125, min 0, max 255; ABS_RY  va
+lue 127, min 0, max 255  ABS_RZ  value 0, min 0, max 255; ABS_HAT0X  value 0, min -1, max 1  ABS_HAT0Y  value 
+0, min -1, max 1
 ```
+The controller board is powered with the screen. Asleep, the internal USB hub (1a86:8091) is empty; on wake it holds the gamepad (USB 054c:0ce6), its motion sensors and a "PlayStation Link Adapter" (054c:0ecc). A missing gamepad in an app means the Portal has slept, not a fault. The stock screen timeout is 15 seconds; a wake returns to the app that was in front without the passcode.
 
 ## WebView (what the app's screens run in)
 ```
