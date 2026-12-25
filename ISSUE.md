@@ -78,7 +78,7 @@ I have the unit here and I'm glad to test builds, re-run the probe, or capture w
 - Screen 1080x1920, density 280; apps run in landscape at 1920x1080
 - Not installed: `com.android.settings`, `com.google.android.gms`, `com.android.vending`, `com.google.android.webview`, `com.android.chrome`
 - Stock WebView: `com.android.webview` 109.0.5414.123 (minSdk 24, targetSdk 33) in `/product/app/webview`, the only WebView provider (`logs/02-stock-webview.txt`)
-- Controller: a standard HID gamepad on an internal USB port (USB VID `054C`, PID `0CE6`, "Sony Interactive Entertainment Wireless Controller"). Android lists `BTN_GAMEPAD`, face, shoulder, Select, Start and stick buttons, `ABS_X/Y/Z/RX/RY/RZ` (0..255) and the D-pad as `ABS_HAT0X/Y`. One oddity I could not explain: about an hour after boot the controller board left the USB bus (the kernel log shows it enumerating again at one point and leaving 15 seconds later) and it had not come back 40 minutes later, when I wrote this; I did not establish what brings it back.
+- Controller: a standard HID gamepad on an internal USB port (USB `054C:0CE6`, "Sony Interactive Entertainment Wireless Controller"), with a motion-sensor node beside it. It reports `BTN_NORTH`, `BTN_EAST` and `BTN_WEST` (there is no `BTN_SOUTH` in its capability list), both shoulder buttons and triggers, Select, Start, the PS button as `BTN_MODE`, both stick buttons, `ABS_X/Y/Z/RX/RY/RZ` (0..255) and the D-pad as `ABS_HAT0X/Y` (`logs/01-device.txt`). One thing to know: the controller board is powered with the screen. The stock screen timeout is 15 seconds, and while the Portal sleeps the board is gone from the USB bus, so "no gamepad" only means the unit had slept; it is back within seconds of waking.
 
 </details>
 
@@ -127,6 +127,8 @@ AV1 (av01.0.13M.08): SUPPORTED [no-preference]
 gamepads visible: 0
 audio output: true
 ```
+
+The gamepad count is 0 because Chrome does not list a gamepad until a button is pressed on it, and the Portal had been asleep.
 
 The same page was not run in the stock WebView: it exposes no debugging socket, and no other app on the unit loads pages into it. For the stock WebView the evidence is the app's own message above.
 
