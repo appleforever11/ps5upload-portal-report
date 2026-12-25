@@ -1,0 +1,31 @@
+# The stock WebView engine on the Portal (what the app's screens run in)
+# From /product/app/webview/webview.apk, pulled off the device read-only on 2026-12-25.
+
+## Package
+```
+package: name='com.android.webview' versionCode='541412303' versionName='109.0.5414.123'
+sdkVersion: 24   targetSdkVersion: 33   label: "Android System WebView"   native-code: arm64-v8a, armeabi-v7a
+codePath=/product/app/webview   flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+```
+
+## What Android says about WebView providers on this unit (dumpsys webviewupdate)
+```
+Multiprocess enabled: true
+Current WebView package (name, version): (com.android.webview, 109.0.5414.123)
+Preferred WebView package (name, version): (com.android.webview, 109.0.5414.123)
+WebView packages:
+  Valid package com.android.webview (versionName: 109.0.5414.123, versionCode: 541412303, targetSdkVersion: 33) is installed/enabled for all users
+```
+That is the only provider. There is no Google WebView, no Chrome and no other
+browser on the unit (checked with `pm list packages`).
+
+## What it can decode
+The build settings of the engine library are not stored as readable text, so
+this is from behaviour rather than from the binary:
+- PS5Upload's own check, in the APK, on the Play screen: "This device has no
+  H.264 video decoder, so Remote Play cannot show the picture." (see
+  04-app-play-screen-text.txt and screens/05-*)
+- The same probe page that reports H.264 as SUPPORTED in a Chromium build with
+  the proprietary codecs (03-codec-probe-cromite.txt) was not run in the stock
+  WebView: it exposes no debugging socket and no other app on the unit loads
+  arbitrary pages into it.

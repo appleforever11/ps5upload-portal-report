@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>probe</title></head>
+<body style="background:#101418;color:#e8ecf0;font:26px/1.35 Menlo,monospace;padding:18px"><pre id="o"></pre>
+<script>
+const out=[]; const log=s=>{out.push(s);document.getElementById('o').textContent=out.join('\n');};
+log('browser: '+navigator.userAgent);
+log('secure context: '+window.isSecureContext);
+log('WebCodecs: '+(typeof VideoDecoder!=='undefined'));
+async function probe(label,cfg){ if(typeof VideoDecoder==='undefined'){log(label+': no WebCodecs');return;}
+  try{const r=await VideoDecoder.isConfigSupported(cfg);log(label+': '+(r.supported?'SUPPORTED':'not supported')+(r.config&&r.config.hardwareAcceleration?' ['+r.config.hardwareAcceleration+']':''));}
+  catch(e){log(label+': error '+e.message);} }
+(async()=>{
+  const hd={width:1920,height:1080,framerate:60};
+  await probe('H.264 High 1080p60 (avc1.640033)',{codec:'avc1.640033',...hd});
+  await probe('H.264 High 1080p60 hardware',{codec:'avc1.640033',...hd,hardwareAcceleration:'prefer-hardware'});
+  await probe('H.264 Baseline (avc1.42001f)',{codec:'avc1.42001f',...hd});
+  await probe('H.265 1080p60 (hvc1.1.6.L153.B0)',{codec:'hvc1.1.6.L153.B0',...hd});
+  await probe('VP9 (vp09.00.51.08)',{codec:'vp09.00.51.08',...hd});
+  await probe('AV1 (av01.0.13M.08)',{codec:'av01.0.13M.08',...hd});
+  const v=document.createElement('video');
+  log('<video> H.264: '+v.canPlayType('video/mp4; codecs="avc1.640028"'));
+  log('<video> H.265: '+v.canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"'));
+  const pads=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];
+  log('gamepads visible: '+pads.length+(pads[0]?' | '+pads[0].id.slice(0,70)+' | mapping='+pads[0].mapping:''));
+  log('audio output: '+(navigator.audioSession?true:(window.AudioContext?true:false)));
+  log('DONE');
+  document.title='PROBE|'+out.filter(l=>/:/.test(l)).map(l=>l.replace(/: (SUPPORTED|not supported|error.*|maybe|probably|true|false|no WebCodecs).*$/,'=$1').replace(/[<>]/g,'').replace(/video /g,'')).join('|').slice(0,900);
+})();
+</script></body></html>

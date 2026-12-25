@@ -1,0 +1,32 @@
+# How PS5Upload 14.0.4 was put on the Portal (2026-12-25)
+
+Unit: PlayStation Portal, system 7.3.0, rooted for that boot with the public
+qLiteOut 7.3.0 chain; the open-source Vulcan launcher is the home app. Without
+that step the Portal offers no way to install apps at all.
+
+## adb install does not work on this unit
+    $ adb install PS5Upload-14.0.4-android.apk
+    performing Streamed Install
+    adb: failed to install: cmd: Can't find service: package
+
+The same "Can't find service" answer comes from `pm`, `cmd` and `am` run from
+an ADB shell on this unit. What works is to push the file and install from a
+shell that has the shell SELinux context:
+
+    adb push PS5Upload-14.0.4-android.apk /data/local/tmp/
+    adb shell
+    echo -n u:r:shell:s0 > /proc/self/attr/current; pm install -r -g /data/local/tmp/PS5Upload-14.0.4-android.apk
+    Success
+
+The app then shows up in the launcher and survives reboots like any app.
+
+## The file-access prompt has no answer on the Portal
+On first launch the app shows: "Allow file access for Android uploads".
+The Portal has no Settings app (com.android.settings is not installed), so
+there is no page to grant it from; after Retry the banner says so itself:
+"This device has no settings page for file access. Uploading from it may not
+work; everything else does."
+
+Granting it from the shell cleared the banner:
+    echo -n u:r:shell:s0 > /proc/self/attr/current; appops set com.phantomptr.ps5upload MANAGE_EXTERNAL_STORAGE allow
+    echo -n u:r:shell:s0 > /proc/self/attr/current; appops set com.phantomptr.ps5upload REQUEST_INSTALL_PACKAGES allow

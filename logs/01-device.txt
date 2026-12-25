@@ -1,0 +1,143 @@
+# PlayStation Portal — device facts for the PS5Upload report
+# Collected 2026-12-25 17:15 EST over ADB from the rooted unit. Wi-Fi and Bluetooth addresses redacted.
+
+## Build
+ro.product.model                     Bengal for arm64
+ro.product.device                    bengal_515
+ro.product.name                      bengal_515
+ro.product.manufacturer              QUALCOMM
+ro.build.version.release             13
+ro.build.version.sdk                 33
+ro.build.display.id                  7.3.0-20261002.r1-rel
+ro.build.fingerprint                 playstation/bengal_515/bengal_515:13/7.3.0-20261002.r1-rel/0:user/enc:signed:release-keys
+ro.build.type                        user
+ro.build.tags                        release-keys
+ro.build.version.security_patch      2023-02-05
+ro.vendor.build.security_patch       2023-02-05
+ro.board.platform                    bengal
+ro.soc.manufacturer                  QTI
+ro.soc.model                         SG4150P
+ro.hardware                          qcom
+
+## Chip, memory, graphics
+```
+MemTotal:        3802144 kB
+MemAvailable:    2116464 kB
+GLES: Qualcomm, Adreno (TM) 610, OpenGL ES 3.2 V@0615.65 (GIT@1628d730f3, Ie69bd43fc0, 1677748474) (Date:03/02/23)
+```
+
+## Screen
+```
+Physical size: 1080x1920
+Physical density: 280
+  DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4630946388204254081", 1080 x 1920, modeId 1, defaultModeId 1, supportedModes [{id=1, width=1080, height=1920, fps=60.000004, alternativeRefreshRates=[]}], colorMode 
+    mBaseDisplayInfo=DisplayInfo{"Built-in Screen", displayId 0", displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1080 x 1920, largest app 1080 x 1920, smallest app 1080 x 1920, appVsyn
+```
+
+## Input devices (built-in controller and touchscreen, as Android sees them)
+```
+Input devices present at 17:25 (the gamepad was absent until woken):
+  SX937x Cap Touch
+  bengal-qrd-snd-card Button Jack
+  bengal-qrd-snd-card Headset Jack
+  check-batt_id
+  fts_ts
+  gpio-keys
+  hub-detect
+  is-chg-error
+  qpnp_pon
+
+Gamepad as listed at 16:25 the same day (getevent -lp, lines cut at 70 characters):
+  name: "Sony Interactive Entertainment Wireless Controller"
+  events: KEY (0001): KEY_MUTE BTN_GAMEPAD BTN_EAST BTN_WEST BTN_TL BTN_TR BTN_TR2 BTN_SELECT BTN_START BTN_THUMBL BTN_THUMBR
+          ABS (0003): ABS_X (0..255) ABS_Y (0..255) ABS_Z (0..255) ABS_RX (0..255) ABS_RY (0..255) ABS_RZ (0..255)
+                       ABS_HAT0X (-1..1) ABS_HAT0Y (-1..1)   [D-pad]
+
+Android lists it under Sources: KEYBOARD; the touchscreen is "fts_ts" with Sources: KEYBOARD, TOUCHSCREEN.
+```
+
+## WebView (what the app's screens run in)
+```
+Current WebView Update Service state
+  Multiprocess enabled: true
+  Current WebView package (name, version): (com.android.webview, 109.0.5414.123)
+  Minimum targetSdkVersion: 33
+  Minimum WebView version code: 541412303
+  Number of relros started: 2
+  Number of relros finished: 2
+  WebView package dirty: false
+  Any WebView package installed: true
+  Preferred WebView package (name, version): (com.android.webview, 109.0.5414.123)
+  WebView packages:
+    Valid package com.android.webview (versionName: 109.0.5414.123, versionCode: 541412303, targetSdkVersion: 33) is  installed/enabled for all users
+APK path: cmd: Can't find service: package
+    codePath=/product/app/webview
+    versionCode=541412303 minSdk=24 targetSdk=33
+    versionName=109.0.5414.123
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+```
+
+## Browsers / WebView implementations installed
+```
+package:org.cromite.cromite
+package:com.android.webview
+```
+
+## Video decoders the system exposes (MediaCodec)
+```
+        <MediaCodec name="OMX.google.h264.decoder" type="video/avc">
+        <MediaCodec name="OMX.google.h264.encoder" type="video/avc">
+        <MediaCodec name="OMX.google.hevc.decoder" type="video/hevc">
+        <MediaCodec name="c2.android.avc.decoder" type="video/avc" update="true">
+        <MediaCodec name="c2.android.avc.decoder" type="video/avc">
+        <MediaCodec name="c2.android.avc.encoder" type="video/avc" update="true">
+        <MediaCodec name="c2.android.avc.encoder" type="video/avc">
+        <MediaCodec name="c2.android.hevc.decoder" type="video/hevc" update="true">
+        <MediaCodec name="c2.android.hevc.decoder" type="video/hevc">
+        <MediaCodec name="c2.android.hevc.encoder" type="video/hevc" update="true" variant="slow-cpu">
+        <MediaCodec name="c2.android.hevc.encoder" type="video/hevc" update="true">
+        <MediaCodec name="c2.android.hevc.encoder" type="video/hevc">
+        <MediaCodec name="c2.qti.avc.decoder" type="video/avc" >
+        <MediaCodec name="c2.qti.avc.decoder" type="video/avc" update="true">
+        <MediaCodec name="c2.qti.avc.decoder" type="video/avc">
+        <MediaCodec name="c2.qti.avc.decoder.low_latency" type="video/avc" update="true">
+        <MediaCodec name="c2.qti.avc.decoder.low_latency" type="video/avc">
+        <MediaCodec name="c2.qti.avc.decoder.secure" type="video/avc" >
+        <MediaCodec name="c2.qti.avc.encoder" type="video/avc" update="true">
+        <MediaCodec name="c2.qti.avc.encoder" type="video/avc">
+        <MediaCodec name="c2.qti.hevc.decoder" type="video/hevc" >
+        <MediaCodec name="c2.qti.hevc.decoder" type="video/hevc" update="true">
+        <MediaCodec name="c2.qti.hevc.decoder.low_latency" type="video/hevc" >
+        <MediaCodec name="c2.qti.hevc.decoder.low_latency" type="video/hevc" update="true">
+        <MediaCodec name="c2.qti.hevc.decoder.secure" type="video/hevc" >
+        <MediaCodec name="c2.qti.hevc.encoder" type="video/hevc" update="true">
+        <MediaCodec name="c2.qti.hevc.encoder" type="video/hevc">
+        <MediaCodec name="c2.qti.hevc.encoder.cq" type="video/hevc" update="true">
+        <MediaCodec name="c2.qti.hevc.encoder.cq" type="video/hevc">
+       <MediaCodec name="c2.android.avc.decoder" type="video/avc" update="true">
+```
+
+## Packages a normal Android phone has and this unit does not (exact package names)
+```
+com.android.settings           -
+com.google.android.gms         -
+com.google.android.vending     -
+com.google.android.webview     -
+com.android.chrome             -
+```
+
+## PS5Upload as installed
+```
+    codePath=/data/app/~~pLt4moXEfmeL3HnLh_8uWA==/com.phantomptr.ps5upload-ifb3orbJFVbeqFlgZ5-9jw==
+    versionCode=14000004 minSdk=24 targetSdk=37
+    versionName=14.0.4
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    lastUpdateTime=2026-12-25 16:23:26
+      firstInstallTime=2026-12-25 16:23:26
+
+listening sockets of the app's engine:
+tcp 0.0.0.0:19113
+tcp 127.0.0.1:42521
+udp 0.0.0.0:19261
+```

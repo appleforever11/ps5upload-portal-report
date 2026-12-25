@@ -1,0 +1,56 @@
+# PS5Upload 14.0.4 on the Portal: the engine's own log lines (logcat tags PS5Upload / RustStdoutStderr)
+# Captured 2026-12-25 17:25 EST while the app was open on its Home screen, two consoles configured. Consecutive duplicates removed. LAN addresses kept as 192.168.50.x.
+
+17:15:05.418 [engine:debug] ts=1798236905417 [api] GET /api/join/self -> 200 (1ms)
+17:15:05.428 [engine:debug] ts=1798236905427 [api] POST /api/mesh/activity -> 200 (0ms)
+17:15:06.308 [engine:debug] ts=1798236906307 [api] GET /api/ps5/helper-silence -> 200 (0ms)
+17:15:06.317 [engine:debug] ts=1798236906317 [api] GET /api/ps5/helper-silence -> 200 (0ms)
+17:15:08.303 [engine:debug] ts=1798236908303 [api] GET /api/join -> 200 (0ms)
+17:15:08.304 [engine:debug] ts=1798236908303 [api] GET /api/join -> 200 (0ms)
+17:15:10.305 [engine:debug] ts=1798236910304 [api] GET /api/logs/level -> 200 (0ms)
+17:15:11.313 [engine:debug] ts=1798236911312 [api] GET /api/join/self -> 200 (0ms)
+17:15:11.314 [engine:debug] ts=1798236911312 [api] GET /api/join/self -> 200 (0ms)
+17:15:13.314 [engine:debug] ts=1798236913314 [api] GET /api/join -> 200 (1ms)
+17:15:13.315 [engine:debug] ts=1798236913314 [api] GET /api/join -> 200 (1ms)
+17:15:14.314 [engine:debug] ts=1798236914313 [api] POST /api/mesh/activity -> 200 (2ms)
+17:15:16.399 [engine:debug] ts=1798236916398 [api] GET /api/ps5/helper-silence -> 200 (0ms)
+17:15:16.400 [engine:debug] ts=1798236916400 [api] GET /api/ps5/helper-silence -> 200 (0ms)
+17:15:17.305 [engine:debug] ts=1798236917305 [api] GET /api/join/self -> 200 (0ms)
+17:15:18.300 [engine:info] ts=1798236918299 [tailnet] ava1 192.168.50.200: no session through the home network at 192.168.50.200:9120 in 26 ms: network: Connection refused (os error 111)
+17:15:18.300 [engine:info] ts=1798236918300 loader port: connecting to 192.168.50.200:9021 (is a loader up? (the helper's port is closed))
+17:15:18.301 [engine:info] ts=1798236918300 loader port: connecting to 192.168.50.200:9021 (is a loader up? (the helper's port is closed))
+17:15:18.307 [engine:debug] ts=1798236918307 [api] GET /api/join -> 200 (0ms)
+17:15:22.330 [engine:debug] ts=1798236922330 [api] GET /api/save-sync -> 200 (0ms)
+17:15:22.331 [engine:debug] ts=1798236922330 [api] GET /api/save-sync -> 200 (0ms)
+17:15:25.378 [engine:debug] ts=1798236925377 [api] GET /api/join/self -> 200 (0ms)
+17:15:25.387 [engine:debug] ts=1798236925387 [api] GET /api/join -> 200 (0ms)
+17:15:25.388 [engine:debug] ts=1798236925387 [api] GET /api/join -> 200 (0ms)
+17:15:25.389 [engine:debug] ts=1798236925389 [api] POST /api/mesh/activity -> 200 (0ms)
+17:15:31.616 [engine:debug] ts=1798236931615 [api] GET /api/ps5/helper-silence -> 200 (0ms)
+17:15:31.617 [engine:debug] ts=1798236931617 [api] GET /api/ps5/helper-silence -> 200 (0ms)
+17:15:33.489 [engine:debug] ts=1798236933488 [api] GET /api/join -> 200 (0ms)
+17:15:34.496 [engine:debug] ts=1798236934495 [api] GET /api/join/self -> 200 (0ms)
+17:15:34.497 [engine:debug] ts=1798236934497 [api] POST /api/mesh/activity -> 200 (0ms)
+17:15:34.498 [engine:debug] ts=1798236934497 [api] POST /api/mesh/activity -> 200 (0ms)
+17:15:40.527 [engine:debug] ts=1798236940527 [api] GET /api/join -> 200 (0ms)
+17:15:43.630 [engine:debug] ts=1798236943630 [api] GET /api/join/self -> 200 (0ms)
+17:15:43.631 [engine:debug] ts=1798236943630 [api] GET /api/join/self -> 200 (0ms)
+17:15:43.633 [engine:debug] ts=1798236943633 [api] POST /api/mesh/activity -> 200 (0ms)
+17:15:45.622 [engine:debug] ts=1798236945622 [api] GET /api/ps5/helper-silence -> 200 (0ms)
+17:15:45.623 [engine:debug] ts=1798236945622 [api] GET /api/ps5/helper-silence -> 200 (0ms)
+17:15:45.623 [engine:debug] ts=1798236945623 [api] GET /api/ps5/helper-silence -> 200 (0ms)
+17:15:45.624 [engine:debug] ts=1798236945623 [api] GET /api/ps5/helper-silence -> 200 (0ms)
+17:15:49.710 [engine:debug] ts=1798236949709 [api] GET /api/join -> 200 (1ms)
+17:15:51.706 [engine:debug] ts=1798236951706 [api] GET /api/logs/level -> 200 (0ms)
+17:15:51.707 [engine:debug] ts=1798236951706 [api] GET /api/logs/level -> 200 (0ms)
+17:15:52.716 [engine:debug] ts=1798236952716 [api] GET /api/join/self -> 200 (0ms)
+17:15:52.718 [engine:debug] ts=1798236952718 [api] POST /api/mesh/activity -> 200 (0ms)
+17:15:54.711 [engine:debug] ts=1798236954711 [api] GET /api/join -> 200 (0ms)
+
+Counts by level and kind in the capture:
+ 114 [engine:debug]
+ 114 [api]
+   4 [engine:info]
+   2 [tailnet]
+
+No line in the capture mentions the Play screen's codec check; that check runs in the WebView, not in the engine.

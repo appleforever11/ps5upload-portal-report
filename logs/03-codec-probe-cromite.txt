@@ -1,0 +1,16 @@
+# Video codec probe run in Cromite 153 on the Portal (WebCodecs VideoDecoder.isConfigSupported and <video>.canPlayType), 2026-12-25 17:20 EST.
+
+browser: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36
+secure context: true
+WebCodecs: true
+H.264 High 1080p60 (avc1.640033): SUPPORTED [no-preference]
+H.264 High 1080p60 hardware: SUPPORTED [prefer-hardware]
+H.264 Baseline (avc1.42001f): SUPPORTED [no-preference]
+H.265 1080p60 (hvc1.1.6.L153.B0): not supported [no-preference]
+VP9 (vp09.00.51.08): SUPPORTED [no-preference]
+AV1 (av01.0.13M.08): SUPPORTED [no-preference]
+<video> H.264: probably
+<video> H.265: probably
+gamepads visible: 0
+audio output: true
+DONE
