@@ -21,7 +21,7 @@ I'm not asking for a particular implementation, and it does not have to be the A
 
 | first launch | after file access was granted | Add a PS5 |
 |---|---|---|
-| ![first launch](screens/01-apk-first-launch.png) | ![file access](screens/02-apk-after-file-access-granted.png) | ![add a PS5](screens/03-apk-add-a-ps5.png) |
+| ![first launch](https://raw.githubusercontent.com/appleforever11/ps5upload-portal-report/main/screens/01-apk-first-launch.png) | ![file access](https://raw.githubusercontent.com/appleforever11/ps5upload-portal-report/main/screens/02-apk-after-file-access-granted.png) | ![add a PS5](https://raw.githubusercontent.com/appleforever11/ps5upload-portal-report/main/screens/03-apk-add-a-ps5.png) |
 
 ### Does not work: Play
 
@@ -30,7 +30,7 @@ The Play screen shows the console and the Start button, and above them this:
 > **This device has no H.264 video decoder, so Remote Play cannot show the picture.**
 > Use a current Chrome, Edge or Safari, or the desktop app on Windows or macOS.
 
-![Play screen error](screens/04-apk-play-tab-error.png)
+![Play screen error](https://raw.githubusercontent.com/appleforever11/ps5upload-portal-report/main/screens/04-apk-play-tab-error.png)
 
 *(Screenshot of the Play screen in the APK; the PSN name is covered. The same text, read from the app's accessibility tree, is in `logs/04-app-play-screen-text.txt`.)*
 
@@ -57,14 +57,14 @@ To check that a different engine really can use them, I ran the probe page from 
 | WebCodecs VP9 / AV1 | supported / supported |
 | WebCodecs H.265 | not supported |
 
-![codec probe on the Portal](screens/07-codec-probe-in-cromite.png)
+![codec probe on the Portal](https://raw.githubusercontent.com/appleforever11/ps5upload-portal-report/main/screens/07-codec-probe-in-cromite.png)
 
 So the moment the picture is decoded by anything other than the stock WebView, the Portal can show it.
 
 ## What I think would fix it (from the outside; you know the code)
 
 1. **Decode with the platform decoder in the Android build.** The engine already has the H.264 frames. Handing them to MediaCodec (`c2.qti.avc.decoder.low_latency`) and a Surface would bypass the WebView's codec set entirely, and may well be lower-latency than WebCodecs on other Android devices too.
-2. **Or detect a WebView without H.264 and fall back**, for example to a browser engine that has it. On the Portal that means a sideloaded Chromium with codecs. I could load the hosted Play page there ([screenshot](screens/06-hosted-play-page-in-cromite.png)); it asks for a code and I did not get as far as a stream, so I cannot promise that route works.
+2. **Or detect a WebView without H.264 and fall back**, for example to a browser engine that has it. On the Portal that means a sideloaded Chromium with codecs. I could load the hosted Play page there ([screenshot](https://raw.githubusercontent.com/appleforever11/ps5upload-portal-report/main/screens/06-hosted-play-page-in-cromite.png)); it asks for a code and I did not get as far as a stream, so I cannot promise that route works.
 3. **Two smaller things that make the app behave on this device**, described below: the file-access prompt has no Settings page that can answer it, and `adb install` does not work on the unit.
 
 I have the unit here and I'm glad to test builds, re-run the probe, or capture whatever logs would help.
@@ -132,7 +132,7 @@ The gamepad count is 0 because Chrome does not list a gamepad until a button is 
 
 The same page was not run in the stock WebView: it exposes no debugging socket, and no other app on the unit loads pages into it. For the stock WebView the evidence is the app's own message above.
 
-![the Portal running the probe](screens/08-photo-portal-running-the-probe.jpg)
+![the Portal running the probe](https://raw.githubusercontent.com/appleforever11/ps5upload-portal-report/main/screens/08-photo-portal-running-the-probe.jpg)
 
 </details>
 
